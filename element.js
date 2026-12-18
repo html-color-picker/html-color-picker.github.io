@@ -826,7 +826,7 @@
           //// `dialog{padding:0px;border:0}` +
           /* css  */ `dialog{border:0;border-radius:12px}` +
           // list colors
-          /* css  */ `${__ELEMENT_COLOR_GRID__}{display:grid;grid:1fr/repeat(7,1fr);gap:var(--html-color-dialog-gap,1px)}` +
+          /* css  */ `${__ELEMENT_COLOR_GRID__}{display:grid;grid:1fr/repeat(7,1fr);gap:var(--html-color-dialog-gap,3px)}` +
           // color
           /* css  */ `${__ELEMENT_COLOR__}{border:1px solid transparent}` +
           // label
@@ -1309,16 +1309,3 @@
 
 // Disadvantages
 // It is easy to dispatch too many unrequired events, or none existing eventNames
-
-customElements.whenDefined(customElements.get("my-parent")).then(() => {
-  customElements.define(
-    "my-child",
-    class extends HTMLElement {
-      constructor() {
-        super().attachShadow({
-          mode: "open",
-        }).innerHTML = `<style></style><h1>Child</h1>`;
-      }
-    }
-  );
-});
